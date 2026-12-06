@@ -1,0 +1,71 @@
+{
+  "name": "@pixelvault-dev/ai-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Official Vercel AI SDK adapter for PixelVault — persist expiring AI outputs and give agents hosted image, video, and audio tools with zero egress.",
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "pixelvault",
+    "image-generation",
+    "media-hosting",
+    "cdn",
+    "agents"
+  ],
+  "homepage": "https://pixelvault.dev/docs/ai-sdk/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pixelvault-dev/ai-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pixelvault-dev/ai-sdk/issues"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
+    "zod": "^3.24.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": ">=22.0.0",
+    "ai": "^7.1.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4",
+    "zod": "^3.25.0"
+  }
+}

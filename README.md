@@ -1,6 +1,6 @@
 # @pixelvault-dev/ai-sdk
 
-Official [Vercel AI SDK](https://ai-sdk.dev) adapter for [PixelVault](https://pixelvault.dev).
+Official [Vercel AI SDK](https://ai-sdk.dev) adapter for [PixelVault](https://pixelvault.dev). It stores files through PixelVault's [image hosting API](https://pixelvault.dev/image-hosting-api/).
 
 - **`persistFile()` / `persistFiles()`** — turn expiring OpenAI, Replicate, or FAL URLs, `data:` URIs, or AI SDK `GeneratedFile` objects into permanent, zero-egress CDN URLs in one call.
 - **`withPixelVault()`** — wrap any AI SDK `ImageModel` so `generateImage()` automatically persists outputs to PixelVault and attaches permanent URLs under `providerMetadata.pixelvault`.
